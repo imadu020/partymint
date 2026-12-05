@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How PartyMint Works — Host a Room, Friends Join by Code</title>
+<meta name="description" content="PartyMint explained plainly: the host opens a room in their browser, friends join with a 4-letter code or QR, and the game runs device-to-device with no server and no sign-up.">
+<link rel="canonical" href="https://partymint.pages.dev/how-it-works/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How PartyMint Works">
+<meta property="og:description" content="The host's browser is the room. Friends join by code. No app, no account, no server.">
+<meta property="og:url" content="https://partymint.pages.dev/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Party<span>Mint</span><small>FREE PARTY GAMES · 2–8 PLAYERS</small></a>
+</header>
+<main class="prose">
+  <h1>How PartyMint works</h1>
+  <p class="lede">Three steps, about thirty seconds, and one honest technical fact: the host's browser tab is the game room.</p>
+
+  <h2>The three steps</h2>
+  <ol class="ksteps">
+    <li><b>1. The host creates a room.</b> On the big screen (a laptop, TV browser or tablet), the host enters their name and taps "Create a room". PartyMint shows a 4-letter room code, a QR code and a join link.</li>
+    <li><b>2. Friends join on their phones.</b> Each friend opens partymint.pages.dev, types their name and the code — or just scans the QR. No app store, no password, no email. A room holds up to 8 players.</li>
+    <li><b>3. The host picks a game and starts.</b> Quiz Battle, Draw &amp; Guess, Word Race or Bluff. Answers happen on each phone; scores appear on every screen at once. When a game ends, the host picks the next one — nobody has to rejoin.</li>
+  </ol>
+
+  <h2>The honest technical part</h2>
+  <p>Most game sites run your game on their servers. PartyMint has no server at all. The host's browser runs the game itself and connects directly to each player's browser using a technology called WebRTC (the same peer-to-peer tech behind browser video calls). A free public directory service (PeerJS Cloud) only introduces the browsers to each other — your names, answers and drawings travel directly between devices, never through us.</p>
+  <p>That design has real consequences, good and bad, and we'd rather state them than hide them:</p>
+  <ul>
+    <li><b>Good:</b> it's free forever, there's no account database to leak, and games keep working with zero running costs.</li>
+    <li><b>Real limit:</b> if the host closes their tab or loses their connection, the room ends for everyone. Keep the host tab open.</li>
+    <li><b>Real limit:</b> everyone needs a reasonably modern browser and an internet connection for the introduction step. Very strict networks (some office or school Wi-Fi) can block peer-to-peer connections.</li>
+  </ul>
+
+  <h2>Fair play by design</h2>
+  <p>The host's browser is the referee: it alone knows the quiz answers and the drawing word, and it only reveals them when a round ends — the answers are never sent to players' phones early, so peeking at a phone's network traffic can't cheat the game. Scoring follows the published rules on the <a href="/games/">games page</a> exactly.</p>
+
+  <p><a class="btn" href="/">Start a room now</a></p>
+</main>
+<footer>
+  <p><a href="https://playpocket.pages.dev/">Playpocket — 200 free games</a> · <a href="/games/">The games</a> · <a href="/how-it-works/">How it works</a> · <a href="/privacy/">Privacy</a></p>
+  <p>PartyMint is free and runs entirely in your browser. Part of the <a href="https://webmintpk.pages.dev/">WebMint</a> family of free tools and games.</p>
+</footer>
+</body>
+</html>

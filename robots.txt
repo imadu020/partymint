@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://partymint.pages.dev/sitemap.xml
