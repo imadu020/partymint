@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PartyMint — Free Multiplayer Party Games in Your Browser</title>
+<meta name="description" content="PartyMint is a free multiplayer party game room: one host opens a room, friends join on their phones with a 4-letter code — no app, no sign-up. Quiz Battle, Draw & Guess, Word Race and Bluff for 2–8 players.">
+<link rel="canonical" href="https://partymint.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PartyMint — Free Multiplayer Party Games">
+<meta property="og:description" content="Open a room, share the code, play together. Quiz, drawing, word and bluffing games for 2–8 players. No app, no sign-up.">
+<meta property="og:url" content="https://partymint.pages.dev/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PartyMint",
+  "url": "https://partymint.pages.dev/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires a modern web browser with WebRTC",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free multiplayer party games in the browser: a host opens a room and friends join with a code on their phones. Quiz Battle, Draw & Guess, Word Race and Bluff for 2 to 8 players. No app install and no sign-up."
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Party<span>Mint</span><small>FREE PARTY GAMES · 2–8 PLAYERS</small></a>
+  <button type="button" class="iconbtn" id="mute" aria-label="Toggle sound">🔊</button>
+</header>
+<main>
+  <!-- HOME -->
+  <section id="scr-home">
+    <h1>One room code.<br>Every phone is a <span class="hl">controller</span>.</h1>
+    <p class="lede">Open a room on this screen, your friends join on their phones with a 4-letter code, and you play together — quiz, drawing, word races and bluffing. No app to install, no account, no cost.</p>
+    <div class="card">
+      <label class="lbl" for="name">Your player name</label>
+      <input type="text" id="name" maxlength="16" placeholder="e.g. Imad" autocomplete="off">
+      <label class="lbl" style="margin-top:12px">Your colour</label>
+      <div class="swatches" id="swatches"></div>
+      <button type="button" class="btn" id="btn-create">Create a room — I'm the host</button>
+    </div>
+    <div class="card">
+      <label class="lbl" for="joincode">Joining a friend's room?</label>
+      <div class="joinrow">
+        <input type="text" id="joincode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters">
+        <button type="button" class="btn" id="btn-join">Join</button>
+      </div>
+    </div>
+    <div class="games-strip">
+      <div class="g"><b>🧠 Quiz Battle</b><span>70 questions in 5 categories. Fast answers score more.</span></div>
+      <div class="g"><b>✏️ Draw &amp; Guess</b><span>One player draws live, everyone else races to guess.</span></div>
+      <div class="g"><b>🔤 Word Race</b><span>A category and a letter — fastest unique word wins. Duplicates cancel!</span></div>
+      <div class="g"><b>🎭 Bluff</b><span>Invent a fake answer, fool your friends, spot the real one.</span></div>
+    </div>
+    <p class="honest"><b>How it works, honestly:</b> the host's browser tab <i>is</i> the game room — the game runs on the host's device and talks directly to your friends' phones. If the host closes their tab, the room ends. Nothing is uploaded to a server, and there are no accounts to leak.</p>
+    <p class="note">New here? Read <a href="/how-it-works/">how PartyMint works</a> and the <a href="/games/">scoring rules for each game</a>.</p>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="scr-lobby" hidden>
+    <div class="card">
+      <div class="codebox">
+        <div class="lbl2">Room code</div>
+        <div class="code" id="room-code">····</div>
+      </div>
+      <div id="qr" aria-label="QR code for the join link"></div>
+      <p class="joinlink">Join at <span id="join-link"></span> <button type="button" class="btn small ghost" id="btn-copy">Copy link</button></p>
+      <div class="chips" id="lobby-players"></div>
+      <div id="host-controls">
+        <h2 style="margin:14px 0 4px">Pick a game</h2>
+        <div class="gamecards">
+          <button type="button" class="gamecard sel" data-game="quiz"><b>🧠 Quiz Battle</b><span>Answer fast, score big</span></button>
+          <button type="button" class="gamecard" data-game="draw"><b>✏️ Draw &amp; Guess</b><span>Draw it, they guess it</span></button>
+          <button type="button" class="gamecard" data-game="wordrace"><b>🔤 Word Race</b><span>Fastest unique word wins</span></button>
+          <button type="button" class="gamecard" data-game="bluff"><b>🎭 Bluff</b><span>Fool the whole room</span></button>
+        </div>
+        <div class="settings" data-for="quiz">
+          <label>Category
+            <select id="set-quiz-cat">
+              <option value="mixed">Mixed (all)</option>
+              <option value="general">General Knowledge</option>
+              <option value="pakistan">Pakistan</option>
+              <option value="cricket">Cricket</option>
+              <option value="movies">Movies &amp; TV</option>
+              <option value="science">Science</option>
+            </select>
+          </label>
+          <label>Questions
+            <select id="set-quiz-n">
+              <option value="3">Quick (3)</option>
+              <option value="5">5</option>
+              <option value="8" selected>8</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <label>Seconds each
+            <select id="set-quiz-s">
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings" data-for="draw" hidden>
+          <label>Seconds to draw
+            <select id="set-draw-s">
+              <option value="45">45</option>
+              <option value="60" selected>60</option>
+              <option value="90">90</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings" data-for="wordrace" hidden>
+          <label>Rounds
+            <select id="set-wr-n">
+              <option value="4">4</option>
+              <option value="6" selected>6</option>
+              <option value="8">8</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings" data-for="bluff" hidden>
+          <label>Rounds
+            <select id="set-bluff-n">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn" id="btn-start" disabled>Start game</button>
+        <p class="note" id="start-hint"></p>
+      </div>
+      <p class="note" id="guest-wait" hidden>You're in! The host picks the game — hang tight. Keep this tab open: if the host closes theirs, the room ends.</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="scr-game" hidden>
+    <div class="timerow"><h2 id="game-title" style="margin:0">Game</h2><span id="timelabel"></span></div>
+    <div id="timerbar"><i></i></div>
+    <div class="chips" id="roster"></div>
+    <div id="game-body"></div>
+  </section>
+
+  <!-- PODIUM -->
+  <section id="scr-podium" hidden>
+    <h1>🏆 Final scores</h1>
+    <ul id="podium-list"></ul>
+    <div id="podium-host" hidden>
+      <button type="button" class="btn" id="btn-again">Back to games — play again</button>
+    </div>
+    <p class="note" id="podium-guest" hidden>The host is choosing the next game…</p>
+  </section>
+</main>
+<footer>
+  <p><a href="https://playpocket.pages.dev/">Playpocket — 200 free games</a> · <a href="/games/">The games</a> · <a href="/how-it-works/">How it works</a> · <a href="/privacy/">Privacy</a></p>
+  <p>PartyMint is free and runs entirely in your browser. Part of the <a href="https://webmintpk.pages.dev/">WebMint</a> family of free tools and games.</p>
+</footer>
+<div id="toast" role="status"></div>
+<script src="/assets/js/vendor/peerjs.min.js"></script>
+<script src="/assets/js/vendor/qrcode.min.js"></script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/logic.js"></script>
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/net.js"></script>
+<script src="/assets/js/sfx.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
