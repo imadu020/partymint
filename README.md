@@ -24,11 +24,15 @@ channels, introduced by the free PeerJS Cloud broker.
 - `assets/js/data.js` — content banks (quiz, draw words, word-race
   lists, bluff bank) · `logic.js` — pure scoring/rules ·
   `engine.js` — host game state machines · `net.js` — PeerJS
-  transport · `sfx.js` — WebAudio sounds · `app.js` — UI
+  transport · `sfx.js` — WebAudio sounds · `store.js` — device-only
+  memory (last party's roster, host settings, score history, all in
+  localStorage) · `app.js` — UI
 - `assets/js/vendor/` — PeerJS client + qrcode bundle (see LICENCES.md)
 
 ## Tests
 - `node tests/logic.test.mjs` — scoring maths + bank integrity
+- `node tests/store.test.mjs` — device memory (roster / settings /
+  score history validation, caps, dedupe)
 - `node tests/engine.test.mjs` — all four games end-to-end through
   the v1 protocol with mock transports and a virtual clock
 - `node tests/protocol-sim.test.mjs` — cross-player view consistency

@@ -25,7 +25,11 @@
   var deadline = 0;
   var tickTimer = null;
   var lastTickSecond = -1;
-  var selectedGame = "quiz";
+  /* Device memory (store.js): the host's saved game + settings, the
+   * last party's roster and recent final scores — this browser only. */
+  var savedSettings = typeof PMStore !== "undefined" ? PMStore.loadSettings() : null;
+  var selectedGame = savedSettings ? savedSettings.game : "quiz";
+  var lastGame = null; // podium views carry no game name; remember it from play
 
   /* ---------------- generic UI helpers ---------------- */
   function show(screenId) {
@@ -115,12 +119,44 @@
     $("#joincode").addEventListener("input", function () {
       this.value = PMLogic.normaliseCode(this.value).slice(0, 4);
     });
+    $("#btn-forget").addEventListener("click", function () {
+      if (typeof PMStore === "undefined") return;
+      PMStore.clearParty();
+      renderMemory();
+      toast("Saved party and results cleared from this device.");
+    });
+    renderMemory();
     function saveName() {
       profile.name = $("#name").value.trim().slice(0, 16);
       if (!profile.name) { toast("Give yourself a player name first."); $("#name").focus(); return false; }
       localStorage.setItem("pm-name", profile.name);
       return true;
     }
+  }
+
+  /* ---------------- home: your last party (device memory) ---------------- */
+  function renderMemory() {
+    var card = $("#memory-card");
+    if (!card || typeof PMStore === "undefined") return;
+    var roster = PMStore.loadRoster();
+    var history = PMStore.loadHistory();
+    if (!roster.length && !history.length) { card.hidden = true; return; }
+    card.hidden = false;
+    $("#memory-roster-block").hidden = !roster.length;
+    if (roster.length) {
+      $("#memory-roster").innerHTML = chips(roster.map(function (p) {
+        return { name: p.name, color: p.color, connected: true };
+      }), false);
+    }
+    var titles = { quiz: "🧠 Quiz Battle", draw: "✏️ Draw & Guess", wordrace: "🔤 Word Race", bluff: "🎭 Bluff" };
+    $("#memory-results").innerHTML = history.slice(0, 5).map(function (h) {
+      var when = new Date(h.at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+      var line = h.standings.map(function (s, i) {
+        return i === 0 ? "<b>" + esc(s.name) + " " + s.score + "</b>" : esc(s.name) + " " + s.score;
+      }).join(" · ");
+      return '<li><span class="mg">' + (titles[h.game] || h.game) + "</span>" + line +
+        '<span class="mw">' + esc(when) + "</span></li>";
+    }).join("");
   }
 
   /* ---------------- host ---------------- */
@@ -200,6 +236,7 @@
     if (view.phase === "lobby") { renderLobby(view, phaseChanged); return; }
     if (view.phase === "podium") { renderPodium(view); return; }
     // playing
+    if (view.game) lastGame = view.game;
     show("scr-game");
     $("#roster").innerHTML = chips(view.players, true);
     var title = { quiz: "Quiz Battle", draw: "Draw & Guess", wordrace: "Word Race", bluff: "Bluff" }[view.game] || "Game";
@@ -225,6 +262,7 @@
     show("scr-lobby");
     $("#room-code").textContent = view.code;
     $("#lobby-players").innerHTML = chips(view.players, false);
+    if (typeof PMStore !== "undefined") PMStore.saveRoster(view.players);
     var joinUrl = location.origin + location.pathname + "?room=" + view.code;
     $("#join-link").textContent = joinUrl;
     if (fresh || renderLobby._qrFor !== view.code) {
@@ -252,6 +290,12 @@
   function renderPodium(view) {
     show("scr-podium");
     var standings = PMLogic.podium(view.players.filter(function (p) { return p.connected || p.score > 0; }));
+    if (typeof PMStore !== "undefined" && lastGame && standings.length) {
+      PMStore.recordResult({
+        game: lastGame,
+        standings: standings.map(function (p) { return { name: p.name, score: p.score }; })
+      });
+    }
     var medals = ["🥇", "🥈", "🥉"];
     $("#podium-list").innerHTML = standings.map(function (p, i) {
       return '<li class="pod-row' + (i === 0 ? " win" : "") + '"><span class="medal">' + (medals[i] || (i + 1) + ".") + "</span>" +
@@ -527,6 +571,28 @@
   }
 
   /* ---------------- lobby controls ---------------- */
+  function persistSettings() {
+    if (typeof PMStore === "undefined") return;
+    PMStore.saveSettings({
+      game: selectedGame,
+      quiz: { category: $("#set-quiz-cat").value, questions: Number($("#set-quiz-n").value), seconds: Number($("#set-quiz-s").value) },
+      draw: { seconds: Number($("#set-draw-s").value) },
+      wordrace: { rounds: Number($("#set-wr-n").value) },
+      bluff: { rounds: Number($("#set-bluff-n").value) }
+    });
+  }
+  function applySavedSettings() {
+    if (!savedSettings) return;
+    selectedGame = savedSettings.game;
+    $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x.dataset.game === selectedGame); });
+    $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
+    $("#set-quiz-cat").value = savedSettings.quiz.category;
+    $("#set-quiz-n").value = String(savedSettings.quiz.questions);
+    $("#set-quiz-s").value = String(savedSettings.quiz.seconds);
+    $("#set-draw-s").value = String(savedSettings.draw.seconds);
+    $("#set-wr-n").value = String(savedSettings.wordrace.rounds);
+    $("#set-bluff-n").value = String(savedSettings.bluff.rounds);
+  }
   function initLobbyControls() {
     $$(".gamecard").forEach(function (card) {
       card.addEventListener("click", function () {
@@ -534,8 +600,13 @@
         $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x === card); });
         $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
         PMSfx.play("click");
+        persistSettings();
       });
     });
+    $$(".settings select").forEach(function (sel) {
+      sel.addEventListener("change", persistSettings);
+    });
+    applySavedSettings();
     $("#btn-copy").addEventListener("click", function () {
       var url = $("#join-link").textContent;
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast("Join link copied!"); });

@@ -176,6 +176,10 @@ footer a { font-weight: 700; }
 .sister-body span{color:var(--muted);font-size:.85rem}
 .sister-go{margin-left:auto;font-weight:700;white-space:nowrap;color:var(--pm-dark)}
 
+.memresults{list-style:none;margin:10px 0;padding:0}
+.memresults li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.memresults .mg{font-weight:800;color:var(--pm);margin-right:8px}
+.memresults .mw{color:var(--muted);font-size:13px;margin-left:8px}
 .ad-slot{margin:22px auto;text-align:center}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}

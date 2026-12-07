@@ -45,6 +45,7 @@ gtag('config', 'G-PGF892KNY9');
   <a class="logo" href="/">Party<span>Mint</span><small>FREE PARTY GAMES · 2–8 PLAYERS</small></a>
   <button type="button" class="iconbtn" id="mute" aria-label="Toggle sound">🔊</button>
 </header>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 <main>
   <!-- HOME -->
   <section id="scr-home">
@@ -72,6 +73,16 @@ gtag('config', 'G-PGF892KNY9');
     </div>
     <p class="honest"><b>How it works, honestly:</b> the host's browser tab <i>is</i> the game room — the game runs on the host's device and talks directly to your friends' phones. If the host closes their tab, the room ends. Nothing is uploaded to a server, and there are no accounts to leak.</p>
     <p class="note">New here? Read <a href="/how-it-works/">how PartyMint works</a> and the <a href="/games/">scoring rules for each game</a>.</p>
+    <div class="card" id="memory-card" hidden>
+      <h2 style="margin:0 0 4px">Your last party</h2>
+      <p class="note" style="margin:0 0 10px">Remembered on this device only — nothing leaves your browser. Your host settings are remembered too.</p>
+      <div id="memory-roster-block">
+        <div class="lbl2" style="margin-bottom:6px">Last room</div>
+        <div class="chips" id="memory-roster"></div>
+      </div>
+      <ul class="memresults" id="memory-results"></ul>
+      <button type="button" class="btn small ghost" id="btn-forget">Clear saved party &amp; results</button>
+    </div>
   </section>
 
   <!-- LOBBY -->
@@ -189,6 +200,7 @@ gtag('config', 'G-PGF892KNY9');
 <script src="/assets/js/vendor/qrcode.min.js"></script>
 <script src="/assets/js/data.js"></script>
 <script src="/assets/js/logic.js"></script>
+<script src="/assets/js/store.js"></script>
 <script src="/assets/js/engine.js"></script>
 <script src="/assets/js/net.js"></script>
 <script src="/assets/js/sfx.js"></script>
