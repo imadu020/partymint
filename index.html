@@ -22,6 +22,7 @@ gtag('config', 'G-PGF892KNY9');
 <meta property="og:image" content="https://partymint.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">
 {
@@ -49,31 +50,73 @@ gtag('config', 'G-PGF892KNY9');
 <main>
   <!-- HOME -->
   <section id="scr-home">
-    <h1>One room code.<br>Every phone is a <span class="hl">controller</span>.</h1>
-    <p class="lede">Open a room on this screen, your friends join on their phones with a 4-letter code, and you play together — quiz, drawing, word races and bluffing. No app to install, no account, no cost.</p>
-    <div class="card">
-      <label class="lbl" for="name">Your player name</label>
-      <input type="text" id="name" maxlength="16" placeholder="e.g. Imad" autocomplete="off">
-      <label class="lbl" style="margin-top:12px">Your colour</label>
-      <div class="swatches" id="swatches"></div>
-      <button type="button" class="btn" id="btn-create">Create a room — I'm the host</button>
-    </div>
-    <div class="card">
-      <label class="lbl" for="joincode">Joining a friend's room?</label>
-      <div class="joinrow">
-        <input type="text" id="joincode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters">
-        <button type="button" class="btn" id="btn-join">Join</button>
+    <div class="band hero-band">
+      <div class="band-in">
+        <p class="eyebrow on-deep">Free party games · In your browser</p>
+        <h1>One room code.<br>Every phone is a <span class="hl">controller</span>.</h1>
+        <p class="lede">Open a room on this screen, your friends join on their phones with a 4-letter code, and you play together — quiz, drawing, word races and bluffing. No app to install, no account, no cost.</p>
+        <div class="hero-grid">
+          <div class="hero-stack">
+            <div class="card">
+              <label class="lbl" for="name">Your player name</label>
+              <input type="text" id="name" maxlength="16" placeholder="e.g. Imad" autocomplete="off">
+              <label class="lbl" style="margin-top:12px">Your colour</label>
+              <div class="swatches" id="swatches"></div>
+              <button type="button" class="btn" id="btn-create">Create a room — I'm the host</button>
+            </div>
+            <div class="card">
+              <label class="lbl" for="joincode">Joining a friend's room?</label>
+              <div class="joinrow">
+                <input type="text" id="joincode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters">
+                <button type="button" class="btn" id="btn-join">Join</button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hv-head"><span class="hv-title">The lobby</span><span class="hv-code">KXJM</span></div>
+            <div class="chips" style="margin:0">
+              <span class="chip"><i style="background:#651FFF"></i>Ayesha <b>HOST</b></span>
+              <span class="chip"><i style="background:#FF1744"></i>Bilal</span>
+              <span class="chip"><i style="background:#00BFA5"></i>Sara</span>
+              <span class="chip"><i style="background:#FF6A00"></i>Omar</span>
+            </div>
+            <p class="hv-label">Quiz Battle · Final scores</p>
+            <ul class="hv-podium">
+              <li class="pod-row win"><i style="background:#FF1744"></i><span class="pname">Bilal</span><b>1,850</b></li>
+              <li class="pod-row"><i style="background:#651FFF"></i><span class="pname">Ayesha</span><b>1,620</b></li>
+              <li class="pod-row"><i style="background:#00BFA5"></i><span class="pname">Sara</span><b>1,340</b></li>
+            </ul>
+            <p class="hv-note">Friends join by scanning the room's QR code — or typing the 4-letter code.</p>
+          </div>
+        </div>
+        <div class="proof-row">
+          <div class="stat"><b>4</b><span>games in every room</span></div>
+          <div class="stat"><b>2–8</b><span>players per room</span></div>
+          <div class="stat"><b>5</b><span>quiz categories built in</span></div>
+          <div class="stat"><b>0</b><span>apps, accounts or cost</span></div>
+        </div>
       </div>
     </div>
-    <div class="games-strip">
-      <div class="g"><b>🧠 Quiz Battle</b><span>70 questions in 5 categories. Fast answers score more.</span></div>
-      <div class="g"><b>✏️ Draw &amp; Guess</b><span>One player draws live, everyone else races to guess.</span></div>
-      <div class="g"><b>🔤 Word Race</b><span>A category and a letter — fastest unique word wins. Duplicates cancel!</span></div>
-      <div class="g"><b>🎭 Bluff</b><span>Invent a fake answer, fool your friends, spot the real one.</span></div>
+    <div class="sec sec-games">
+      <p class="eyebrow">The games</p>
+      <h2 class="sec-title">Four games in every room.</h2>
+      <div class="games-strip">
+        <div class="g"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2.2h5.2c0-1 .4-1.7 1-2.2A6 6 0 0 0 12 3z"/></svg></span><b>Quiz Battle</b><span>70 questions in 5 categories. Fast answers score more.</span></div>
+        <div class="g"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b>Draw &amp; Guess</b><span>One player draws live, everyone else races to guess.</span></div>
+        <div class="g"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M9 20h6"/><path d="M12 5v15"/></svg></span><b>Word Race</b><span>A category and a letter — fastest unique word wins. Duplicates cancel!</span></div>
+        <div class="g"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-2.2 15-2.2 18 0-.9 5.2-4.2 8.5-9 8.5S3.9 13.2 3 8z"/><path d="M8.5 10.5h.01"/><path d="M15.5 10.5h.01"/></svg></span><b>Bluff</b><span>Invent a fake answer, fool your friends, spot the real one.</span></div>
+      </div>
     </div>
-    <p class="honest"><b>How it works, honestly:</b> the host's browser tab <i>is</i> the game room — the game runs on the host's device and talks directly to your friends' phones. If the host closes their tab, the room ends. Nothing is uploaded to a server, and there are no accounts to leak.</p>
-    <p class="note">New here? Read <a href="/how-it-works/">how PartyMint works</a> and the <a href="/games/">scoring rules for each game</a>.</p>
-    <div class="card" id="memory-card" hidden>
+    <div class="band band-tint">
+      <div class="band-in">
+        <p class="eyebrow">How it works</p>
+        <h2 class="sec-title">The host's tab is the room.</h2>
+        <p class="honest"><b>How it works, honestly:</b> the host's browser tab <i>is</i> the game room — the game runs on the host's device and talks directly to your friends' phones. If the host closes their tab, the room ends. Nothing is uploaded to a server, and there are no accounts to leak.</p>
+        <p class="note">New here? Read <a href="/how-it-works/">how PartyMint works</a> and the <a href="/games/">scoring rules for each game</a>.</p>
+      </div>
+    </div>
+    <div class="card" id="memory-card" hidden style="margin-top:32px">
+      <p class="eyebrow">On this device</p>
       <h2 style="margin:0 0 4px">Your last party</h2>
       <p class="note" style="margin:0 0 10px">Remembered on this device only — nothing leaves your browser. Your host settings are remembered too.</p>
       <div id="memory-roster-block">
@@ -82,6 +125,15 @@ gtag('config', 'G-PGF892KNY9');
       </div>
       <ul class="memresults" id="memory-results"></ul>
       <button type="button" class="btn small ghost" id="btn-forget">Clear saved party &amp; results</button>
+    </div>
+    <div class="band closing-band">
+      <div class="band-in">
+        <p class="eyebrow on-deep">Start the party</p>
+        <h2>One room code. Every phone is a controller.</h2>
+        <p>Create a room above, share the code or QR, and the first game starts in about thirty seconds.</p>
+        <a class="btn white" href="#name">Create a room — I'm the host</a>
+        <p class="fine">Free forever — no app, no sign-up, and nothing is uploaded to a server. If the host closes their tab, the room ends.</p>
+      </div>
     </div>
   </section>
 
