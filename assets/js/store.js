@@ -90,6 +90,7 @@
     if (GAMES.indexOf(raw.game) >= 0) out.game = raw.game;
     var q = raw.quiz || {};
     if (QUIZ_CATS.indexOf(q.category) >= 0) out.quiz.category = q.category;
+    else if (typeof q.category === "string" && /^pack:p[a-z0-9]{4,24}$/.test(q.category)) out.quiz.category = q.category; // host's own custom pack (packs.js)
     out.quiz.questions = pickNum(q.questions, QUIZ_N, out.quiz.questions);
     out.quiz.seconds = pickNum(q.seconds, QUIZ_S, out.quiz.seconds);
     out.draw.seconds = pickNum((raw.draw || {}).seconds, DRAW_S, out.draw.seconds);

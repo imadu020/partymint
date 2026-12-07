@@ -157,7 +157,26 @@
     var total = Math.max(3, Math.min(15, settings.questions || 8));
     var limitMs = (settings.seconds || 15) * 1000;
     var pool = [];
-    if (cat === "mixed") {
+    if (Array.isArray(settings.packQuestions)) {
+      /* Host's own custom pack (packs.js): only questions that pass
+       * the same shape bar as the built-in banks join the deck —
+       * non-empty text, exactly 4 distinct options, one correct
+       * index. An all-invalid pack falls back to General Knowledge
+       * rather than breaking the game. */
+      pool = settings.packQuestions.filter(function (q) {
+        if (!q || typeof q.q !== "string" || !q.q.trim()) return false;
+        if (!Array.isArray(q.o) || q.o.length !== 4) return false;
+        var seen = {};
+        for (var i = 0; i < 4; i++) {
+          if (typeof q.o[i] !== "string" || !q.o[i].trim()) return false;
+          var k = q.o[i].trim().toLowerCase();
+          if (seen[k]) return false;
+          seen[k] = 1;
+        }
+        return typeof q.a === "number" && Math.floor(q.a) === q.a && q.a >= 0 && q.a <= 3;
+      }).slice();
+      if (!pool.length) pool = Data.QUIZ.general.questions.slice();
+    } else if (cat === "mixed") {
       Object.keys(Data.QUIZ).forEach(function (k) {
         Data.QUIZ[k].questions.forEach(function (q) { pool.push(q); });
       });

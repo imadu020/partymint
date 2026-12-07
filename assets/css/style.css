@@ -184,3 +184,19 @@ footer a { font-weight: 700; }
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+
+/* Quiz Builder (packs) */
+.packrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}
+.packmeta{display:flex;flex-direction:column}
+.packmeta span{color:var(--muted);font-size:13.5px}
+.packbtns{display:flex;gap:8px;flex-wrap:wrap}
+.packbtns .btn{width:auto}
+.qedit{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;background:#fff}
+.qedit-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.qedit .q-text{margin-bottom:8px}
+.optrow{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px}
+.optrow .opttag{flex:0 0 108px;color:var(--muted);font-weight:700;font-size:12.5px}
+.optrow input[type="radio"]{width:auto;flex:none}
+.optrow .q-opt{flex:1}
+.packerrors{border:2px solid var(--bad);background:#FFEDF1;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14.5px}
+.packerrors ul{margin:6px 0 0;padding-left:18px}

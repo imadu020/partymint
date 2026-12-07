@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Builder — Write Your Own Quiz Battle Packs | PartyMint</title>
+<meta name="description" content="Build your own Quiz Battle question packs for PartyMint: write the questions, mark the answers, play them in your room. Free, saved on your device only, exportable as a file to share with friends.">
+<link rel="canonical" href="https://partymint.pages.dev/quiz-builder/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PGF892KNY9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PGF892KNY9');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="PartyMint Quiz Builder — Your Questions, Your Game">
+<meta property="og:description" content="Write your own quiz pack, play it in Quiz Battle, share it as a file. Free — the pack feature other party games charge for.">
+<meta property="og:url" content="https://partymint.pages.dev/quiz-builder/">
+<meta property="og:image" content="https://partymint.pages.dev/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Quiz Builder — Write Your Own Quiz Battle Packs", "description": "Build your own Quiz Battle question packs for PartyMint: write the questions, mark the answers, play them in your room. Free, saved on your device only, exportable as a file to share with friends.", "url": "https://partymint.pages.dev/quiz-builder/", "isPartOf": {"@type": "WebSite", "name": "PartyMint", "url": "https://partymint.pages.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PartyMint", "item": "https://partymint.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Quiz Builder", "item": "https://partymint.pages.dev/quiz-builder/"}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Party<span>Mint</span><small>FREE PARTY GAMES · 2–8 PLAYERS</small></a>
+</header>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+<main class="prose">
+  <h1>Quiz Builder — your questions, your game</h1>
+  <p class="lede">Other party games charge for extra question packs. Here you write your own: a birthday quiz about the guest of honour, revision questions for your class, in-jokes only your friends will get — then play the pack in Quiz Battle.</p>
+  <p class="honest"><b>Device-only, honestly:</b> packs are saved in this browser, on this device only — no account, no server, nothing uploaded. Clear your browser data and they are gone. Want a pack on another device, or to share it with a friend? Export it as a .json file and import it there.</p>
+
+  <h2>Your packs on this device</h2>
+  <p class="note" id="pack-empty">No packs yet. Create your first one below — it takes a minute.</p>
+  <div id="pack-list"></div>
+  <p><button type="button" class="btn" id="btn-new">+ New pack</button></p>
+
+  <div class="card" id="editor" hidden>
+    <h2 style="margin-top:0" id="editor-title">New pack</h2>
+    <label class="lbl" for="pack-name">Pack name</label>
+    <input type="text" id="pack-name" maxlength="60" placeholder="e.g. Aunty's 60th Birthday Quiz" autocomplete="off">
+    <div id="q-list"></div>
+    <p><button type="button" class="btn small ghost" id="btn-addq">+ Add a question</button></p>
+    <div class="packerrors" id="pack-errors" hidden></div>
+    <button type="button" class="btn" id="btn-save">Save pack on this device</button>
+    <p class="note">Every question needs 4 different options and exactly one marked correct — the same rules our built-in packs follow. If something's off, we'll tell you exactly what, and nothing is saved until it's right.</p>
+  </div>
+
+  <h2>Share a pack</h2>
+  <p>Export any pack above as a .json file and send it to a friend however you like — they import it here and it appears in their Quiz Battle categories. Importing never overwrites: the file lands as a fresh copy, and a file that isn't a valid PartyMint pack is refused with the reason shown.</p>
+  <div class="card">
+    <label class="lbl" for="import-file">Import a pack file (.json)</label>
+    <input type="file" id="import-file" accept=".json,application/json">
+  </div>
+  <p class="note" id="builder-status" role="status"></p>
+
+  <h2>Playing your pack</h2>
+  <ol class="ksteps">
+    <li><b>1.</b> On the home page, create a room as host.</li>
+    <li><b>2.</b> Pick Quiz Battle, then choose your pack under <b>Category → My packs</b>.</li>
+    <li><b>3.</b> Set the question count and seconds as usual, and start. Your questions run with the same speed scoring as the built-in packs.</li>
+  </ol>
+  <p><a class="btn" href="/">Start a room now</a></p>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#FF1744" href="https://playpocket.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>Playpocket</strong><span>200 free browser games, no downloads</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#D500F9" href="https://whirlpop.pages.dev"><span class="sister-mark">W</span><span class="sister-body"><strong>Whirlpop</strong><span>Spin wheel &amp; name picker</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+<div class="ad-slot" data-slot="page-bottom"></div>
+<footer>
+  <p><a href="https://playpocket.pages.dev/">Playpocket — 200 free games</a> · <a href="/games/">The games</a> · <a href="/how-it-works/">How it works</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://arwf.org/4/d8131507f34d2acfeaf6e2e7d3e72c12" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+  <p>PartyMint is free and runs entirely in your browser. Part of the <a href="https://webmintpk.pages.dev/">WebMint</a> family of free tools and games.</p>
+</footer>
+<script src="/assets/js/packs.js"></script>
+<script src="/assets/js/builder.js"></script>
+<script src="/assets/js/ads.js" defer></script>
+</body>
+</html>

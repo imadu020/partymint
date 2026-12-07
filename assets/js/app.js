@@ -587,13 +587,35 @@
     $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x.dataset.game === selectedGame); });
     $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
     $("#set-quiz-cat").value = savedSettings.quiz.category;
+    if (!$("#set-quiz-cat").value) $("#set-quiz-cat").value = "mixed"; // saved pack was deleted — fall back, never a blank picker
     $("#set-quiz-n").value = String(savedSettings.quiz.questions);
     $("#set-quiz-s").value = String(savedSettings.quiz.seconds);
     $("#set-draw-s").value = String(savedSettings.draw.seconds);
     $("#set-wr-n").value = String(savedSettings.wordrace.rounds);
     $("#set-bluff-n").value = String(savedSettings.bluff.rounds);
   }
+  /* Custom packs (packs.js) join the quiz category picker as their
+   * own group — built-in categories are untouched. */
+  function populatePackOptions() {
+    var sel = $("#set-quiz-cat");
+    if (!sel || typeof PMPacks === "undefined") return;
+    var old = $("#quiz-packs", sel);
+    if (old) old.remove();
+    var packs = PMPacks.listPacks();
+    if (!packs.length) return;
+    var group = document.createElement("optgroup");
+    group.id = "quiz-packs";
+    group.label = "My packs (this device)";
+    packs.forEach(function (p) {
+      var opt = document.createElement("option");
+      opt.value = "pack:" + p.id;
+      opt.textContent = "★ " + p.name + " (" + p.questions.length + " questions)";
+      group.appendChild(opt);
+    });
+    sel.appendChild(group);
+  }
   function initLobbyControls() {
+    populatePackOptions();
     $$(".gamecard").forEach(function (card) {
       card.addEventListener("click", function () {
         selectedGame = card.dataset.game;
@@ -616,6 +638,11 @@
       var settings = {};
       if (selectedGame === "quiz") {
         settings = { category: $("#set-quiz-cat").value, questions: Number($("#set-quiz-n").value), seconds: Number($("#set-quiz-s").value) };
+        if (settings.category.indexOf("pack:") === 0) {
+          var pack = typeof PMPacks !== "undefined" ? PMPacks.getPack(settings.category.slice(5)) : null;
+          if (!pack) { toast("That custom pack is no longer on this device. Pick another category or rebuild it in the Quiz Builder."); return; }
+          settings.packQuestions = pack.questions;
+        }
       } else if (selectedGame === "draw") {
         settings = { seconds: Number($("#set-draw-s").value) };
       } else if (selectedGame === "wordrace") {
