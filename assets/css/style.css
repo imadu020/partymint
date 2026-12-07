@@ -296,3 +296,18 @@ footer a { font-weight: 700; color: #fff; }
 .optrow .q-opt{flex:1}
 .packerrors{border:2px solid var(--bad);background:#FFEDF1;border-radius:var(--r-s);padding:10px 14px;margin:0 0 12px;font-size:14.5px}
 .packerrors ul{margin:6px 0 0;padding-left:18px}
+
+/* Pass 2 refinement: focus/selection states, anchor offset, reduced motion.
+   Lobby/game surfaces: state colours only — no control moved, no layout changed. */
+::selection{background:var(--tint-2);color:var(--ink)}
+:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-radius:4px}
+.hero-band :focus-visible,.closing-band :focus-visible{outline-color:#fff}
+html{scroll-padding-top:84px}
+@media (max-width:640px){
+  .logo{font-size:20px}
+  .logo-mark{width:32px;height:32px}
+  main{padding:14px 10px 32px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
