@@ -30,6 +30,7 @@
   var savedSettings = typeof PMStore !== "undefined" ? PMStore.loadSettings() : null;
   var selectedGame = savedSettings ? savedSettings.game : "quiz";
   var lastGame = null; // podium views carry no game name; remember it from play
+  var lobbyView = null; // last lobby view, so a gamecard click can refresh Start
 
   /* ---------------- generic UI helpers ---------------- */
   function show(screenId) {
@@ -101,7 +102,8 @@
       PMSfx.play("click");
     });
     nameEl.addEventListener("change", function () {
-      profile.name = nameEl.value.trim().slice(0, 16);
+      profile.name = PMLogic.filterText(nameEl.value.trim()).slice(0, 16);
+      nameEl.value = profile.name;
       localStorage.setItem("pm-name", profile.name);
     });
     var qs = new URLSearchParams(location.search);
@@ -127,7 +129,8 @@
     });
     renderMemory();
     function saveName() {
-      profile.name = $("#name").value.trim().slice(0, 16);
+      profile.name = PMLogic.filterText($("#name").value.trim()).slice(0, 16);
+      $("#name").value = profile.name;
       if (!profile.name) { toast("Give yourself a player name first."); $("#name").focus(); return false; }
       localStorage.setItem("pm-name", profile.name);
       return true;
@@ -279,11 +282,31 @@
     $("#host-controls").hidden = !isHost;
     $("#guest-wait").hidden = isHost;
     if (isHost) {
-      var n = view.players.filter(function (p) { return p.connected; }).length;
-      $("#btn-start").disabled = n < 2;
-      $("#start-hint").textContent = n < 2
-        ? "You need at least one guest to start. Share the code or the QR."
-        : n + " players in. Pick a game and start!";
+      lobbyView = view;
+      updateStartState(view);
+    }
+  }
+
+  /* Start gating: 2+ players can start anything. A lone host may start
+   * a solo practice round of Quiz Battle or Word Race (both advance when
+   * every active player has answered, so one player is enough); Draw &
+   * Guess and Bluff need other players and stay gated. */
+  function updateStartState(view) {
+    if (!view) return;
+    var btn = $("#btn-start"), hint = $("#start-hint");
+    if (!btn || !hint) return;
+    var n = view.players.filter(function (p) { return p.connected; }).length;
+    if (n >= 2) {
+      btn.disabled = false;
+      hint.textContent = n + " players in. Pick a game and start!";
+    } else if (n === 1 && (selectedGame === "quiz" || selectedGame === "wordrace")) {
+      btn.disabled = false;
+      hint.textContent = "Just you here — start a solo practice round of " +
+        (selectedGame === "quiz" ? "Quiz Battle" : "Word Race") +
+        ", or share the code to play with friends.";
+    } else {
+      btn.disabled = true;
+      hint.textContent = "You need at least one guest to start. Share the code or the QR.";
     }
   }
 
@@ -413,7 +436,7 @@
       '<div class="drawmain">' +
       (isDrawer ? '<p class="drawword">Draw: <b>' + esc(view.word) + "</b></p>"
                 : '<p class="drawword">Word: <b class="blanks">' + esc(view.blanks) + "</b> · " + esc(view.drawer.name) + ' is drawing · <span data-dyn="guessed">' + view.guessedCount + " guessed it</span></p>") +
-      '<canvas id="cv" width="800" height="560"></canvas>' +
+      '<canvas id="cv" width="800" height="560" role="img" aria-label="Live drawing canvas"></canvas>' +
       (isDrawer ? '<div class="tools">' +
         ["#222222", "#FF1744", "#2979FF", "#00C853", "#FF6A00", "#651FFF", "#FFD500", "#FFFFFF"].map(function (c) {
           return '<button type="button" class="sw2' + (brush.color === c ? " sel" : "") + '" data-c="' + c + '" style="background:' + c + '" aria-label="Brush colour"></button>';
@@ -424,7 +447,7 @@
       "</div>" +
       '<div class="drawside"><div id="feed">' + feedHtml(view) + "</div>" +
       (isDrawer || view.youGuessed ? "" :
-        '<form id="guessform"><input id="guessin" maxlength="40" placeholder="Type your guess…" autocomplete="off"><button type="submit">Guess</button></form>') +
+        '<form id="guessform"><input type="text" id="guessin" maxlength="40" placeholder="Type your guess…" autocomplete="off" aria-label="Your guess"><button type="submit">Guess</button></form>') +
       (view.youGuessed ? '<p class="note">You got it! Watch the others.</p>' : "") +
       "</div></div>";
     var cv = $("#cv", b);
@@ -467,9 +490,14 @@
     var gf = $("#guessform", b);
     if (gf) gf.addEventListener("submit", function (e) {
       e.preventDefault();
-      var v = $("#guessin").value.trim();
+      /* Capture the input BEFORE sendInput: a correct guess makes the
+       * engine synchronously rebuild this DOM, so re-querying #guessin
+       * afterwards can return null and throw. Setting .value on the
+       * captured (possibly detached) node is harmless. */
+      var inp = $("#guessin");
+      var v = inp ? inp.value.trim() : "";
       if (v) { sendInput({ t: "guess", text: v }); PMSfx.play("send"); }
-      $("#guessin").value = "";
+      if (inp) inp.value = "";
     });
     var feed = $("#feed", b);
     if (feed) feed.scrollTop = feed.scrollHeight;
@@ -503,13 +531,16 @@
         '<h2 class="qtext">' + esc(view.category) + ' starting with <span class="bigletter">' + esc(view.letter) + "</span></h2>" +
         (view.yourWord
           ? '<p class="gain">Locked in: ' + esc(view.yourWord) + "</p>"
-          : '<form id="wrform"><input id="wrin" maxlength="30" placeholder="Your word…" autocomplete="off"><button type="submit">Lock it in</button></form>' +
+          : '<form id="wrform"><input type="text" id="wrin" maxlength="30" placeholder="Your word…" autocomplete="off" aria-label="Your word"><button type="submit">Lock it in</button></form>' +
             '<p class="note">It must be a real ' + esc(view.category.toLowerCase()) + ' word in our word list, starting with ' + esc(view.letter) + '. Same word as someone else = both get 0.</p>') +
         '<p class="dyn" data-dyn="submitted">' + view.submitted + " of " + view.playersActive + " in</p>";
       var f = $("#wrform", b);
       if (f) f.addEventListener("submit", function (e) {
         e.preventDefault();
-        var v = $("#wrin").value.trim();
+        /* Capture before sendInput — the engine may rebuild this DOM
+         * synchronously (see the guess form). */
+        var inp = $("#wrin");
+        var v = inp ? inp.value.trim() : "";
         if (v) { sendInput({ t: "word", text: v }); PMSfx.play("send"); }
       });
     } else if (view.gphase === "results") {
@@ -531,13 +562,16 @@
         '<h2 class="qtext">' + esc(view.q) + "</h2>" +
         (view.yourBluff
           ? '<p class="gain">Your bluff is in: “' + esc(view.yourBluff) + '”</p>'
-          : '<form id="blform"><input id="blin" maxlength="80" placeholder="Invent a believable fake answer…" autocomplete="off"><button type="submit">Send bluff</button></form>' +
+          : '<form id="blform"><input type="text" id="blin" maxlength="80" placeholder="Invent a believable fake answer…" autocomplete="off" aria-label="Your bluff"><button type="submit">Send bluff</button></form>' +
             '<p class="note">You score 200 for every player who believes your bluff. Don\'t write the real answer!</p>') +
         '<p class="dyn" data-dyn="submitted">' + view.submitted + " of " + view.playersActive + " bluffs in</p>";
       var f = $("#blform", b);
       if (f) f.addEventListener("submit", function (e) {
         e.preventDefault();
-        var v = $("#blin").value.trim();
+        /* Capture before sendInput — the engine may rebuild this DOM
+         * synchronously (see the guess form). */
+        var inp = $("#blin");
+        var v = inp ? inp.value.trim() : "";
         if (v) { sendInput({ t: "bluff", text: v }); PMSfx.play("send"); }
       });
     } else if (view.gphase === "vote") {
@@ -623,6 +657,7 @@
         $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
         PMSfx.play("click");
         persistSettings();
+        if (mode === "host") updateStartState(lobbyView);
       });
     });
     $$(".settings select").forEach(function (sel) {

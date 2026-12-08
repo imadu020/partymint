@@ -36,6 +36,8 @@ body {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 16.5px; line-height: 1.6;
 }
+/* .band is 100vw; clip any horizontal spill it (or a wide child) causes. */
+html, body { overflow-x: hidden; overflow-x: clip; }
 a { color: var(--brand-ink); }
 header.top {
   display: flex; align-items: center; justify-content: space-between;
@@ -47,7 +49,7 @@ header.top {
 .logo-text { line-height: 1.05; }
 .logo .mint { color: var(--pm); }
 .logo small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.4px; }
-.iconbtn { background: var(--tint-1); border: 1px solid var(--line); border-radius: var(--r-s); font-size: 18px; padding: 4px 10px; cursor: pointer; }
+.iconbtn { background: var(--tint-1); border: 1px solid var(--line); border-radius: var(--r-s); font-size: 18px; padding: 4px 10px; cursor: pointer; min-width: 44px; min-height: 44px; }
 main { max-width: 1060px; margin: 0 auto; padding: 18px 14px 40px; }
 section[hidden] { display: none !important; }
 h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; margin: 8px 0 6px; }
@@ -73,9 +75,9 @@ input:focus, select:focus { outline: 3px solid var(--pm); outline-offset: 1px; b
 .btn.ghost:hover { background: var(--tint-1); }
 .btn.white { background: #fff; color: var(--brand-deep); width: auto; border-radius: var(--r-pill); }
 .btn.white:hover { background: var(--tint-2); }
-.btn.small { width: auto; font-size: 15px; padding: 9px 14px; }
+.btn.small { width: auto; font-size: 15px; padding: 9px 14px; min-height: 44px; }
 .swatches { display: flex; gap: 8px; margin: 4px 0 14px; flex-wrap: wrap; }
-.sw { width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+.sw { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
 .sw.sel { border-color: var(--ink); transform: scale(1.08); }
 .joinrow { display: flex; gap: 8px; }
 .joinrow input { text-transform: uppercase; font-weight: 800; letter-spacing: 4px; text-align: center; font-size: 24px; }
@@ -201,6 +203,9 @@ input:focus, select:focus { outline: 3px solid var(--pm); outline-offset: 1px; b
 .gain { font-size: 20px; font-weight: 800; color: var(--brand-ink); }
 .dyn { color: var(--muted); font-weight: 600; }
 form input { flex: 1; }
+/* In-game text inputs (JS-generated: #guessin/#wrin/#blin): a real touch
+   target and >=16px text so mobile browsers don't auto-zoom on focus. */
+#scr-game form input { min-height: 44px; font-size: 16px; }
 #wrform, #blform, #guessform { display: flex; gap: 8px; margin: 10px 0; }
 #wrform button, #blform button, #guessform button {
   background: var(--pm); color: #fff; border: 0; border-radius: var(--r-s); padding: 0 18px;
@@ -218,9 +223,12 @@ form input { flex: 1; }
 .drawword { font-size: 17px; margin: 4px 0 8px; }
 .blanks { letter-spacing: 3px; color: var(--pm); }
 .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
-.sw2 { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+/* 44px hit area; the visible colour circle stays ~30px because the
+   (inline) background is clipped to the content box: 44 - 2x3px border
+   - 2x4px padding = 30px. The selected ring is the border outside it. */
+.sw2 { width: 44px; height: 44px; padding: 4px; background-clip: content-box; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
 .sw2.sel { border-color: var(--ink); }
-.toolbtn { background: var(--tint-1); border: 1px solid var(--line); border-radius: var(--r-s); padding: 6px 12px; font-weight: 700; cursor: pointer; font-size: 14px; }
+.toolbtn { background: var(--tint-1); border: 1px solid var(--line); border-radius: var(--r-s); padding: 6px 12px; font-weight: 700; cursor: pointer; font-size: 14px; min-height: 44px; }
 #feed { background: var(--tint-1); border: 1px solid var(--line); border-radius: var(--r-s); padding: 10px 12px; height: 300px; overflow-y: auto; font-size: 14.5px; }
 #feed p { margin: 0 0 6px; }
 .feed-hit { color: var(--good); font-weight: 700; }
@@ -276,7 +284,14 @@ footer a { font-weight: 700; color: #fff; }
 .memresults li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
 .memresults .mg{font-weight:800;color:var(--brand-ink);margin-right:8px}
 .memresults .mw{color:var(--muted);font-size:13px;margin-left:8px}
-.ad-slot{margin:22px auto;text-align:center}
+.ad-slot{margin:22px auto;text-align:center;max-width:100%;overflow:hidden}
+/* CLS reserves, tight to the real creatives + the ~19px label
+   (11px text + 6px margin): page-top = 90px banner -> 110px (the slot is
+   display:none <=760px, so no reserve shows on mobile); page-bottom =
+   250px banner -> 270px. Both slots have config, so ads.js never removes
+   them and the reserve is the filled height, not an empty gap. */
+.ad-slot[data-slot="page-top"]{min-height:110px}
+.ad-slot[data-slot="page-bottom"]{min-height:270px}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}

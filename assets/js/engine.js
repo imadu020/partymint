@@ -481,7 +481,7 @@
         var p = room._player(pid);
         if (!p || !p.active) return;
         if (msg.t === "bluff" && state.phase === "write") {
-          var text = String(msg.text || "").trim().slice(0, 80);
+          var text = Logic.filterText(String(msg.text || "").trim().slice(0, 80));
           if (!text) return;
           if (Logic.normaliseGuess(text) === Logic.normaliseGuess(state.current.a)) {
             room.error(pid, "That is the real answer — invent a fake one!");

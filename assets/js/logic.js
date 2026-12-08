@@ -122,6 +122,25 @@
     return a;
   }
 
+  /* --- Family-safe text filter ----------------------------------------- */
+  /* Compact built-in profanity list, matched whole-word and
+   * case-insensitively; matched words are masked, everything else is
+   * returned untouched. Applied to player names and bluff texts only —
+   * never to guesses or quiz answers (a guess must match as typed). */
+  var PROFANITY = [
+    "fuck", "fucking", "fucked", "fucker", "motherfucker", "shit", "shitty",
+    "bullshit", "bitch", "bitches", "bastard", "asshole", "arsehole",
+    "dick", "dickhead", "cock", "pussy", "whore", "slut", "cunt",
+    "damn", "damned", "hell", "piss", "pissed", "crap", "crappy",
+    "wank", "wanker", "bollocks", "bugger", "bloody"
+  ];
+  var PROFANITY_RE = new RegExp("\\b(?:" + PROFANITY.join("|") + ")\\b", "gi");
+
+  function filterText(str) {
+    PROFANITY_RE.lastIndex = 0;
+    return String(str == null ? "" : str).replace(PROFANITY_RE, "•••");
+  }
+
   /* --- Podium ---------------------------------------------------------- */
   /* players: [{id, name, color, score}] -> sorted copy, best first.
    * Ties keep join order (stable on the input order). */
@@ -150,6 +169,7 @@
     BLUFF_REAL_POINTS: BLUFF_REAL_POINTS,
     BLUFF_FOOL_POINTS: BLUFF_FOOL_POINTS,
     shuffle: shuffle,
+    filterText: filterText,
     podium: podium
   };
 

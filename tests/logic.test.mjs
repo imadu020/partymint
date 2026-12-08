@@ -69,6 +69,17 @@ eq(L.BLUFF_FOOL_POINTS, 200, 'fooling a player = 200');
   eq(s.length, 5, 'shuffle keeps length');
 }
 
+/* --- Family-safe text filter --- */
+eq(L.filterText('A friendly name'), 'A friendly name', 'filterText leaves clean text untouched');
+eq(L.filterText(''), '', 'filterText handles empty string');
+eq(L.filterText(null), '', 'filterText handles null');
+eq(L.filterText('what the fuck'), 'what the •••', 'filterText masks profanity');
+eq(L.filterText('SHIT happens'), '••• happens', 'filterText is case-insensitive (upper)');
+eq(L.filterText('ShIt happens'), '••• happens', 'filterText is case-insensitive (mixed)');
+eq(L.filterText('shit, damn!'), '•••, •••!', 'filterText masks several words, keeps punctuation');
+eq(L.filterText('class dismissed'), 'class dismissed', 'filterText is whole-word only (class untouched)');
+eq(L.filterText('hello world'), 'hello world', 'filterText does not mask hell inside hello');
+
 /* --- Podium --- */
 {
   const p = L.podium([
