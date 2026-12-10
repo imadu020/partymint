@@ -1,10 +1,11 @@
-/* PartyMint — ad loader. Adsterra wired 5 Dec 2026 (site 6255159).
+/* PartyMint — ad loader. Adsterra wired 5 Dec 2026 (site 6255159);
+   per-format keys corrected 10 Dec 2026 (see ADS_FIX_10DEC.md).
    page-top = 728x90 banner · page-bottom = 300x250 banner + Native banner
    (below content). Empty slots remove themselves — nothing shows. */
 window.ADS_CONFIG = {
   slots: {
-    "page-top": "<script>atOptions={'key':'7c4a09d289cfde7e0679d0e7c368e688','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/7c4a09d289cfde7e0679d0e7c368e688/invoke.js\"></script>",
-    "page-bottom": "<script>atOptions={'key':'7c4a09d289cfde7e0679d0e7c368e688','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/7c4a09d289cfde7e0679d0e7c368e688/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/7c4a09d289cfde7e0679d0e7c368e688/invoke.js\"></script><div id=\"container-7c4a09d289cfde7e0679d0e7c368e688\"></div>"
+    "page-top": "<script>atOptions={'key':'b205635e31721ca20919d083d468e1c8','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bicea.org/22/b205635e31721ca20919d083d468e1c8/invoke.js\"></script>",
+    "page-bottom": "<script>atOptions={'key':'580c7feb6adb74f456e7ceb6ee57bfdd','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bicea.org/22/580c7feb6adb74f456e7ceb6ee57bfdd/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bicea.org/21/7c4a09d289cfde7e0679d0e7c368e688/invoke.js\"></script><div id=\"container-7c4a09d289cfde7e0679d0e7c368e688\"></div>"
   }
 };
 (function () {
