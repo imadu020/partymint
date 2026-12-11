@@ -326,3 +326,14 @@ html{scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* SEO guides (11 Dec): game-picker table + FAQ disclosures */
+.tablewrap{overflow-x:auto;margin:0 0 var(--s2);border:1px solid var(--line);border-radius:var(--r-m)}
+.gametable{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.gametable th,.gametable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.gametable thead th{background:var(--tint-2);color:var(--brand-ink)}
+.gametable tbody tr:last-child td{border-bottom:0}
+.faq{border:1px solid var(--line);border-radius:var(--r-m);padding:4px 16px;margin:0 0 10px;background:#fff}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.faq p{margin:0 0 14px;color:var(--muted)}
+.games-strip .g a{font-weight:700}

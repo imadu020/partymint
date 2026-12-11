@@ -664,6 +664,15 @@
       sel.addEventListener("change", persistSettings);
     });
     applySavedSettings();
+    /* Deep link from a game guide (/?game=draw): preselect that game in
+     * the lobby so the visitor lands on the game they came for. An
+     * unknown value is ignored; saved settings still apply otherwise. */
+    var wantGame = new URLSearchParams(location.search).get("game");
+    if (["quiz", "draw", "wordrace", "bluff"].indexOf(wantGame) >= 0) {
+      selectedGame = wantGame;
+      $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x.dataset.game === selectedGame); });
+      $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
+    }
     $("#btn-copy").addEventListener("click", function () {
       var url = $("#join-link").textContent;
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast("Join link copied!"); });
