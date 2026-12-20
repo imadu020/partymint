@@ -21,6 +21,10 @@ channels, introduced by the free PeerJS Cloud broker.
 ## Layout
 - `index.html` — the app (home / lobby / game / podium, host + guest)
 - `games/`, `how-it-works/`, `privacy/`, `404.html` — static pages
+- Guides: `free-jackbox-alternative/` (honest comparison),
+  `play-party-games-remotely/` (Zoom/Discord planner + per-game
+  player minimums), `family-game-night/`,
+  `super-bowl-party-food-calculator/` — https://partymint.pages.dev/play-party-games-remotely/
 - `assets/js/data.js` — content banks (quiz, draw words, word-race
   lists, bluff bank) · `logic.js` — pure scoring/rules ·
   `engine.js` — host game state machines · `net.js` — PeerJS
