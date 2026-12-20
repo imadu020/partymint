@@ -56,7 +56,7 @@ h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; margin: 8px 0 
 h1 .hl { color: var(--pm); }
 h2 { letter-spacing: -0.015em; }
 .lede { color: var(--muted); font-size: 1.15rem; line-height: 1.55; margin: 0 0 18px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--s3); margin: 0 0 var(--s2); box-shadow: var(--sh-1); }
+.card { color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--s3); margin: 0 0 var(--s2); box-shadow: var(--sh-1); }
 label.lbl { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; }
 input[type="text"], input[type="tel"], select {
   width: 100%; font-size: 18px; padding: 12px; border: 1.5px solid var(--line);
@@ -285,16 +285,10 @@ footer a { font-weight: 700; color: #fff; }
 .memresults .mg{font-weight:800;color:var(--brand-ink);margin-right:8px}
 .memresults .mw{color:var(--muted);font-size:13px;margin-left:8px}
 .ad-slot{margin:22px auto;text-align:center;max-width:100%;overflow:hidden}
-/* CLS reserves, tight to the real creatives + the ~19px label
-   (11px text + 6px margin): page-top = 90px banner -> 110px (the slot is
-   display:none <=760px, so no reserve shows on mobile); page-bottom =
-   250px banner -> 270px. Both slots have config, so ads.js never removes
-   them and the reserve is the filled height, not an empty gap. */
-.ad-slot[data-slot="page-top"]{min-height:110px}
-.ad-slot[data-slot="page-bottom"]{min-height:270px}
+/* One Native slot per page; modest reserve, collapses if unfilled. */
+.ad-slot[data-slot="page-native"]{min-height:120px}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
-@media (max-width:760px){.ad-slot.leader-slot{display:none}}
 
 /* Quiz Builder (packs) */
 .packrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;margin:0 0 10px;background:#fff;box-shadow:var(--sh-1)}

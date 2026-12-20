@@ -92,13 +92,13 @@
     nameEl.value = profile.name;
     var sw = $("#swatches");
     sw.innerHTML = COLORS.map(function (c) {
-      return '<button type="button" class="sw' + (c === profile.color ? " sel" : "") + '" data-color="' + c + '" style="background:' + c + '" aria-label="Pick colour ' + c + '"></button>';
+      return '<button type="button" class="sw' + (c === profile.color ? " sel" : "") + '" data-color="' + c + '" style="background:' + c + '" aria-label="Pick colour ' + c + '" aria-pressed="' + (c === profile.color ? "true" : "false") + '"></button>';
     }).join("");
     sw.addEventListener("click", function (e) {
       var b = e.target.closest(".sw"); if (!b) return;
       profile.color = b.dataset.color;
       localStorage.setItem("pm-color", profile.color);
-      $$(".sw", sw).forEach(function (x) { x.classList.toggle("sel", x === b); });
+      $$(".sw", sw).forEach(function (x) { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       PMSfx.play("click");
     });
     nameEl.addEventListener("change", function () {
@@ -618,7 +618,7 @@
   function applySavedSettings() {
     if (!savedSettings) return;
     selectedGame = savedSettings.game;
-    $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x.dataset.game === selectedGame); });
+    $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x.dataset.game === selectedGame); x.setAttribute("aria-pressed", x.dataset.game === selectedGame ? "true" : "false"); });
     $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
     $("#set-quiz-cat").value = savedSettings.quiz.category;
     if (!$("#set-quiz-cat").value) $("#set-quiz-cat").value = "mixed"; // saved pack was deleted — fall back, never a blank picker
@@ -653,7 +653,7 @@
     $$(".gamecard").forEach(function (card) {
       card.addEventListener("click", function () {
         selectedGame = card.dataset.game;
-        $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x === card); });
+        $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x === card); x.setAttribute("aria-pressed", x === card ? "true" : "false"); });
         $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
         PMSfx.play("click");
         persistSettings();
@@ -670,7 +670,7 @@
     var wantGame = new URLSearchParams(location.search).get("game");
     if (["quiz", "draw", "wordrace", "bluff"].indexOf(wantGame) >= 0) {
       selectedGame = wantGame;
-      $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x.dataset.game === selectedGame); });
+      $$(".gamecard").forEach(function (x) { x.classList.toggle("sel", x.dataset.game === selectedGame); x.setAttribute("aria-pressed", x.dataset.game === selectedGame ? "true" : "false"); });
       $$(".settings").forEach(function (s) { s.hidden = s.dataset.for !== selectedGame; });
     }
     $("#btn-copy").addEventListener("click", function () {

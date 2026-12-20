@@ -42,7 +42,6 @@ gtag('config', 'G-PGF892KNY9');
 <header class="top">
   <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="38" height="38"><span class="logo-text">Party<span class="mint">Mint</span><small>FREE PARTY GAMES · 2–8 PLAYERS</small></span></a>
 </header>
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 <main class="prose" id="main" tabindex="-1">
   <div class="band page-hero">
     <div class="band-in">
@@ -52,6 +51,7 @@ gtag('config', 'G-PGF892KNY9');
     </div>
   </div>
 
+<div class="ad-slot" data-slot="page-native" aria-label="Advertisement"></div>
   <h2>The three steps</h2>
   <ol class="ksteps">
     <li><b>1. The host creates a room.</b> On the big screen (a laptop, TV browser or tablet), the host enters their name and taps "Create a room". PartyMint shows a 4-letter room code, a QR code and a join link.</li>
@@ -60,7 +60,7 @@ gtag('config', 'G-PGF892KNY9');
   </ol>
 
   <h2>The honest technical part</h2>
-  <p>Most game sites run your game on their servers. PartyMint has no server at all. The host's browser runs the game itself and connects directly to each player's browser using a technology called WebRTC (the same peer-to-peer tech behind browser video calls). A free public directory service (PeerJS Cloud) only introduces the browsers to each other — your names, answers and drawings travel directly between devices, never through us.</p>
+  <p>Most game sites run your game on their servers. PartyMint has no game server of its own. The host's browser runs the game itself and connects directly to each player's browser using a technology called WebRTC (the same peer-to-peer tech behind browser video calls). A free public broker (PeerJS, at 0.peerjs.com) only introduces the browsers to each other: it sees connection metadata, including IP addresses, but never game content — your names, answers and drawings travel directly between devices. The host tab is authoritative and runs the game; if the host closes it, the room ends for everyone.</p>
   <p>That design has real consequences, good and bad, and we'd rather state them than hide them:</p>
   <ul>
     <li><b>Good:</b> it's free forever, there's no account database to leak, and games keep working with zero running costs.</li>
@@ -85,10 +85,9 @@ gtag('config', 'G-PGF892KNY9');
   <h2>Related sites</h2>
   <div class="sister-grid"><a class="sister-card" style="--sc:#FF1744" href="https://playpocket.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>Playpocket</strong><span>200 free browser games, no downloads</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#D500F9" href="https://whirlpop.pages.dev"><span class="sister-mark">W</span><span class="sister-body"><strong>Whirlpop</strong><span>Spin wheel &amp; name picker</span></span><span class="sister-go">Open →</span></a></div>
 </section>
-<div class="ad-slot" data-slot="page-bottom"></div>
 <footer>
-  <p><a href="https://playpocket.pages.dev/">Playpocket — 200 free games</a> · <a href="/games/">The games</a> · <a href="/draw-and-guess/">Draw &amp; Guess</a> · <a href="/family-game-night/">Family game night</a> · <a href="/how-it-works/">How it works</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://arwf.org/4/d8131507f34d2acfeaf6e2e7d3e72c12" target="_blank" rel="sponsored noopener">Sponsored</a></p>
-  <p>PartyMint is free and runs entirely in your browser. Part of the <a href="https://webmintpk.pages.dev/">WebMint</a> family of free tools and games.</p>
+  <p><a href="https://playpocket.pages.dev/">Playpocket — 200 free games</a> · <a href="/games/">The games</a> · <a href="/draw-and-guess/">Draw &amp; Guess</a> · <a href="/family-game-night/">Family game night</a> · <a href="/how-it-works/">How it works</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  <p>PartyMint is free; the host's browser runs the room (host-close ends it), and the PeerJS broker (0.peerjs.com) only introduces devices — it sees connection metadata/IPs, never game content. Part of the <a href="https://webmintpk.pages.dev/">WebMint</a> family of free tools and games.</p>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
 </body>

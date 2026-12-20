@@ -45,7 +45,6 @@ gtag('config', 'G-PGF892KNY9');
   <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="38" height="38"><span class="logo-text">Party<span class="mint">Mint</span><small>FREE PARTY GAMES · 2–8 PLAYERS</small></span></a>
   <button type="button" class="iconbtn" id="mute" aria-label="Toggle sound">🔊</button>
 </header>
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
 <main id="main" tabindex="-1">
   <!-- HOME -->
   <section id="scr-home">
@@ -60,15 +59,16 @@ gtag('config', 'G-PGF892KNY9');
               <label class="lbl" for="name">Your player name</label>
               <input type="text" id="name" maxlength="16" placeholder="e.g. Imad" autocomplete="off">
               <label class="lbl" style="margin-top:12px">Your colour</label>
-              <div class="swatches" id="swatches"></div>
+              <div class="swatches" id="swatches" role="group" aria-label="Your colour"></div>
               <button type="button" class="btn" id="btn-create">Create a room — I'm the host</button>
             </div>
             <div class="card">
               <label class="lbl" for="joincode">Joining a friend's room?</label>
               <div class="joinrow">
-                <input type="text" id="joincode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters">
+                <input type="text" id="joincode" aria-describedby="join-hint" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters">
                 <button type="button" class="btn" id="btn-join">Join</button>
               </div>
+              <p class="note" id="join-hint" style="margin:8px 0 0">Enter the 4-letter code shown on the host's screen.</p>
             </div>
           </div>
           <div class="hero-visual" aria-hidden="true">
@@ -88,6 +88,7 @@ gtag('config', 'G-PGF892KNY9');
             <p class="hv-note">Friends join by scanning the room's QR code — or typing the 4-letter code.</p>
           </div>
         </div>
+        <div class="ad-slot" data-slot="page-native" aria-label="Advertisement"></div>
         <div class="proof-row">
           <div class="stat"><b>4</b><span>games in every room</span></div>
           <div class="stat"><b>2–8</b><span>players per room</span></div>
@@ -110,7 +111,7 @@ gtag('config', 'G-PGF892KNY9');
       <div class="band-in">
         <p class="eyebrow">How it works</p>
         <h2 class="sec-title">The host's tab is the room.</h2>
-        <p class="honest"><b>How it works, honestly:</b> the host's browser tab <i>is</i> the game room — the game runs on the host's device and talks directly to your friends' phones. If the host closes their tab, the room ends. Nothing is uploaded to a server, and there are no accounts to leak.</p>
+        <p class="honest"><b>How it works, honestly:</b> the host's browser tab <i>is</i> the game room — the game runs on the host's device and talks directly to your friends' phones. If the host closes their tab, the room ends. Nothing is uploaded to a PartyMint server, and there are no accounts to leak. One honest detail: to introduce devices, browsers briefly contact the free PeerJS broker at 0.peerjs.com, which sees connection metadata including IP addresses — never your names, answers or drawings, which travel directly between devices. The host tab is authoritative: if the host closes it, the room ends for everyone.</p>
         <p class="note">New here? Read <a href="/how-it-works/">how PartyMint works</a>, the <a href="/games/">scoring rules for each game</a>, or plan the evening with the <a href="/family-game-night/">family game night guide</a>.</p>
       </div>
     </div>
@@ -131,7 +132,7 @@ gtag('config', 'G-PGF892KNY9');
         <h2>One room code. Every phone is a controller.</h2>
         <p>Create a room above, share the code or QR, and the first game starts in about thirty seconds.</p>
         <a class="btn white" href="#name">Create a room — I'm the host</a>
-        <p class="fine">Free forever — no app, no sign-up, and nothing is uploaded to a server. If the host closes their tab, the room ends.</p>
+        <p class="fine">Free forever — no app, no sign-up, and no PartyMint server. Devices are introduced via the PeerJS broker (0.peerjs.com), which sees connection metadata/IPs, never game content. The host tab runs the room: if the host closes it, the room ends.</p>
       </div>
     </div>
   </section>
@@ -145,14 +146,14 @@ gtag('config', 'G-PGF892KNY9');
       </div>
       <div id="qr" aria-label="QR code for the join link"></div>
       <p class="joinlink">Join at <span id="join-link"></span> <button type="button" class="btn small ghost" id="btn-copy">Copy link</button></p>
-      <div class="chips" id="lobby-players"></div>
+      <div class="chips" id="lobby-players" aria-live="polite" aria-label="Players in the room"></div>
       <div id="host-controls">
         <h2 style="margin:14px 0 4px">Pick a game</h2>
         <div class="gamecards">
-          <button type="button" class="gamecard sel" data-game="quiz"><b>🧠 Quiz Battle</b><span>Answer fast, score big</span></button>
-          <button type="button" class="gamecard" data-game="draw"><b>✏️ Draw &amp; Guess</b><span>Draw it, they guess it</span></button>
-          <button type="button" class="gamecard" data-game="wordrace"><b>🔤 Word Race</b><span>Fastest unique word wins</span></button>
-          <button type="button" class="gamecard" data-game="bluff"><b>🎭 Bluff</b><span>Fool the whole room</span></button>
+          <button type="button" class="gamecard sel" data-game="quiz" aria-pressed="true"><b>🧠 Quiz Battle</b><span>Answer fast, score big</span></button>
+          <button type="button" class="gamecard" data-game="draw" aria-pressed="false"><b>✏️ Draw &amp; Guess</b><span>Draw it, they guess it</span></button>
+          <button type="button" class="gamecard" data-game="wordrace" aria-pressed="false"><b>🔤 Word Race</b><span>Fastest unique word wins</span></button>
+          <button type="button" class="gamecard" data-game="bluff" aria-pressed="false"><b>🎭 Bluff</b><span>Fool the whole room</span></button>
         </div>
         <div class="settings" data-for="quiz">
           <label>Category
@@ -209,7 +210,7 @@ gtag('config', 'G-PGF892KNY9');
           </label>
         </div>
         <button type="button" class="btn" id="btn-start" disabled>Start game</button>
-        <p class="note" id="start-hint"></p>
+        <p class="note" id="start-hint" aria-live="polite"></p>
       </div>
       <p class="note" id="guest-wait" hidden>You're in! The host picks the game — hang tight. Keep this tab open: if the host closes theirs, the room ends.</p>
     </div>
@@ -243,12 +244,11 @@ gtag('config', 'G-PGF892KNY9');
   <h2>Related sites</h2>
   <div class="sister-grid"><a class="sister-card" style="--sc:#FF1744" href="https://playpocket.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>Playpocket</strong><span>200 free browser games, no downloads</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#D500F9" href="https://whirlpop.pages.dev"><span class="sister-mark">W</span><span class="sister-body"><strong>Whirlpop</strong><span>Spin wheel &amp; name picker</span></span><span class="sister-go">Open →</span></a></div>
 </section>
-<div class="ad-slot" data-slot="page-bottom"></div>
 <footer>
-  <p><a href="https://playpocket.pages.dev/">Playpocket — 200 free games</a> · <a href="/games/">The games</a> · <a href="/draw-and-guess/">Draw &amp; Guess</a> · <a href="/family-game-night/">Family game night</a> · <a href="/how-it-works/">How it works</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://arwf.org/4/d8131507f34d2acfeaf6e2e7d3e72c12" target="_blank" rel="sponsored noopener">Sponsored</a></p>
-  <p>PartyMint is free and runs entirely in your browser. Part of the <a href="https://webmintpk.pages.dev/">WebMint</a> family of free tools and games.</p>
+  <p><a href="https://playpocket.pages.dev/">Playpocket — 200 free games</a> · <a href="/games/">The games</a> · <a href="/draw-and-guess/">Draw &amp; Guess</a> · <a href="/family-game-night/">Family game night</a> · <a href="/how-it-works/">How it works</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  <p>PartyMint is free; the host's browser runs the room (host-close ends it), and the PeerJS broker (0.peerjs.com) only introduces devices — it sees connection metadata/IPs, never game content. Part of the <a href="https://webmintpk.pages.dev/">WebMint</a> family of free tools and games.</p>
 </footer>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="/assets/js/vendor/peerjs.min.js"></script>
 <script src="/assets/js/vendor/qrcode.min.js"></script>
 <script src="/assets/js/data.js"></script>
